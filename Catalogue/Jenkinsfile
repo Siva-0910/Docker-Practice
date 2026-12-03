@@ -14,14 +14,10 @@ stages {
     stage ('Read package') {
         steps {
             script {
-                cd catalogue
-                // Read package.json into a Groovy object
-                def pkg = readJSON file: 'package.json'
-
-                // Access properties
-                echo "Package Name: ${pkg.name}"
-                echo "Package Version: ${pkg.version}"
-            }
+                def packageJson = readJSON file: 'package.json'
+                appVersion = packageJson.version
+                echo "Package version: ${appVersion}"
+                }
         }
     }
 }    
