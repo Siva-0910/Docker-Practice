@@ -9,7 +9,7 @@ pipeline {
         timeout(time: 1, units: 'MINUTES')
     }
 
-##BUILD
+//BUILD
 stages {
     stage ('Read package') {
         steps {
