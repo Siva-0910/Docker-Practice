@@ -20,5 +20,13 @@ stages {
                 }
         }
     }
-}    
+} 
+
+
+post {
+    always{
+        echo "Hi, Good Day..."
+        deleteDir()
+    }
+}
 }
