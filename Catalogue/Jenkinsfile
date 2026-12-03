@@ -14,6 +14,7 @@ stages {
     stage ('Read package') {
         steps {
             script {
+                cd catalogue
                 // Read package.json into a Groovy object
                 def pkg = readJSON file: 'package.json'
 
