@@ -1,0 +1,31 @@
+pipeline {
+    agent {
+        label AGENT-1
+    }
+    environment {
+        appVersion = ''
+    }
+    options {
+        timeout(time: 1, units: 'MINUTES')
+    }
+
+##BUILD
+stages {
+    stage ('Read package') {
+        steps {
+            script {
+                // Read package.json into a Groovy object
+                def pkg = readJSON file: 'package.json'
+
+                // Access properties
+                echo "Package Name: ${pkg.name}"
+                echo "Package Version: ${pkg.version}"
+            }
+        }
+    }
+}    
+
+
+
+
+}
